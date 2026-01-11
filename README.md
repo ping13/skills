@@ -3,7 +3,7 @@
 [Agent Skills](https://agentskills.io) are a lightweight, open format for extending AI agent
 capabilities with specialized knowledge and workflows.
 
-This repo collects specific skills for c15n.
+This repo collects specific skills I like to use. 
 
 ### Common commands
 

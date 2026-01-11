@@ -5,7 +5,7 @@ license: Apache-2.0
 metadata:
   author: c15n-org
   version: "0.1"
-allowed-tools: scripts/plantuml.sh
+allowed-tools: scripts/render.sh
 ---
 
 # C4 Diagrams with PlantUML
@@ -16,7 +16,7 @@ Use this skill when you need to:
 - Create C4 context/container/component/code diagrams in PlantUML
 - Capture actors, systems, containers, and their relationships for an architecture view
 - Ask for or refine inputs like primary actors, system boundaries, key containers, and data flows
-- Maintain diagrams in a repo under `docs/diagrams` and render them after edits
+- Maintain diagrams in `$REPO_ROOT/docs/diagrams` and render them after edits
 
 ## Overview
 
@@ -36,9 +36,11 @@ model. This skill covers includes, elements, relationships, and layout control
 ## Repo conventions
 
 When used inside a repository:
-- Store diagram sources in `docs/diagrams` (subfolders are allowed).
-- After creating or updating a `.puml` file, run `scripts/plantuml.sh` on it to keep the output updated.
-- Default output format is PNG; honor user requests for SVG.
+- Store diagram sources in `$REPO_ROOT/docs/diagrams` only. This is required.
+- Subfolders are allowed and encouraged for scoping, e.g. `$REPO_ROOT/docs/diagrams/subsystem`.
+- After creating or updating a `.puml` file, run `scripts/render.sh` on it to keep the output updated.
+- When a user asks for diagrams, always render a PNG by default as part of the response; treat rendering as implicit (do not ask separately).
+- Honor user requests for SVG in addition to the default PNG.
 
 ## C4
 
@@ -129,16 +131,16 @@ Bob --> Alice: Hi
 ## Compile .puml files to SVG, PDF, PNGs 
 
 In the `scripts/` folder of this skill, there is a convenience wrapper
-`scripts/plantuml.sh` to run it either locally or via Docker.
+`scripts/render.sh` to run it either locally or via Docker.
 
 You can convert a PlantUML file to a raster or vector format as follows:
 
 ```bash
-cat references/simple.puml | scripts/plantuml.sh -tpng -pipe > simple.png
+cat references/simple.puml | scripts/render.sh -tpng -pipe > simple.png
 ``` 
 
 ```bash
-cat references/simple.puml | scripts/plantuml.sh -tsvg -pipe > simple.svg
+cat references/simple.puml | scripts/render.sh -tsvg -pipe > simple.svg
 ```
 
 
