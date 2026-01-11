@@ -1,4 +1,4 @@
-## Skills for c15n
+## My Skills for coding agents
 
 [Agent Skills](https://agentskills.io) are a lightweight, open format for extending AI agent
 capabilities with specialized knowledge and workflows.
