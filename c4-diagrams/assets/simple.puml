@@ -1,0 +1,8 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+Person(user, "User", "A user of the system")
+System(system, "My System", "Does something useful")
+
+Rel(user, system, "Uses")
+@enduml
