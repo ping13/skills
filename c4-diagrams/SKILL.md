@@ -16,7 +16,10 @@ Use this skill when you need to:
 - Create C4 context/container/component/code diagrams in PlantUML
 - Capture actors, systems, containers, and their relationships for an architecture view
 - Ask for or refine inputs like primary actors, system boundaries, key containers, and data flows
-- Maintain diagrams in `$REPO_ROOT/docs/diagrams` and render them after edits
+- Maintain diagrams in `$REPO_ROOT/docs/diagrams` by default. You may ask the
+  user if she wants to have a `./diagrams/` directly folder next to some other
+  files.
+- Always render a diagram to PNG after any edits. Make sure diagrams are always up to date.
 
 ## Overview
 
@@ -122,11 +125,12 @@ version, review, and generate automatically.
 ### Basic example
 
 ```plantuml
-@startuml
+@startuml filename
 Alice -> Bob: Hello
 Bob --> Alice: Hi
 @enduml
 ```
+
 
 ## Compile .puml files to SVG, PDF, PNGs 
 
@@ -153,9 +157,11 @@ concise, text-based diagrams that are easy to version and automate.
 
 ### Basic Syntax
 
+This is the syntax for a file `my-systems.puml`.
+
 ```plantuml
-@startuml
-!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+@startuml my-systems
+!include <C4/C4_Container>
 
 Person(user, "User", "A user of the system")
 System(system, "My System", "Does something useful")
@@ -254,3 +260,9 @@ meaning of those tags.
 
 **Tip:** Use this when you need to communicate extra metadata (e.g., “v1.0”, “deprecated”,
 “beta”) without cluttering the main diagram.
+
+## Open Questions
+
+- Ask whether to create diagrams in `$REPO_ROOT/docs/diagrams` (default) of the
+  user wants to have a `./diagrams/` directly folder next to some other files.
+
