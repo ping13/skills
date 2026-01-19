@@ -3,7 +3,7 @@ name: c4-diagrams
 description: Use for architectural analysis and documentation; create C4 PlantUML diagrams with clear actors, system boundaries, containers, components, and relationships.
 license: Apache-2.0
 metadata:
-  author: c15n-org
+  author: Stephan
   version: "0.1"
 allowed-tools: scripts/render.sh
 ---
