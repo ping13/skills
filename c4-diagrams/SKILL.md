@@ -19,7 +19,11 @@ Use this skill when you need to:
 - Maintain diagrams in `$REPO_ROOT/docs/diagrams` by default. You may ask the
   user if she wants to have a `./diagrams/` directly folder next to some other
   files.
-- Always render a diagram to PNG after any edits. Make sure diagrams are always up to date.
+- Always render a diagram to PNG after any edits. Make sure diagrams are always
+  up to date.
+- Once rendered, check the diagram visually using your built-in image viewer to
+  validate that the request of the user has been adhered to, especially
+  regarding layout.
 
 ## Overview
 
